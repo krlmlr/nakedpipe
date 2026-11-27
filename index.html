@@ -242,13 +242,13 @@
 <span><span class="co">#&gt; cars %L.% {</span></span>
 <span><span class="co">#&gt;   head(2)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.000   0.000   0.001</span></span>
+<span><span class="co">#&gt;       0       0       0</span></span>
 <span><span class="co">#&gt;   ~~Sys.sleep(1)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.000   0.000   1.002</span></span>
+<span><span class="co">#&gt;   0.000   0.000   1.001</span></span>
 <span><span class="co">#&gt;   transform(time = dist/speed)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.001   0.000   0.001</span></span>
+<span><span class="co">#&gt;   0.001   0.000   0.000</span></span>
 <span><span class="co">#&gt; }</span></span>
 <span><span class="co">#&gt;   speed dist time</span></span>
 <span><span class="co">#&gt; 1     4    2  0.5</span></span>
@@ -427,10 +427,10 @@ Alt Text
 <span><span class="co">#&gt; # A tibble: 4 × 6</span></span>
 <span><span class="co">#&gt;   expression      min   median `itr/sec` mem_alloc `gc/sec`</span></span>
 <span><span class="co">#&gt;   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 %&gt;%          3.22µs   3.54µs   273500.        0B     27.4</span></span>
-<span><span class="co">#&gt; 2 %.%         89.74µs  96.04µs    10126.      280B     32.5</span></span>
-<span><span class="co">#&gt; 3 %..%        16.42µs  18.19µs    53575.        0B     26.8</span></span>
-<span><span class="co">#&gt; 4 base          1.5µs   1.59µs   588332.        0B      0</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 %&gt;%          3.13µs   3.43µs   283670.        0B     28.4</span></span>
+<span><span class="co">#&gt; 2 %.%         86.36µs  91.63µs    10651.      280B     34.2</span></span>
+<span><span class="co">#&gt; 3 %..%        16.27µs  17.44µs    55867.        0B     27.9</span></span>
+<span><span class="co">#&gt; 4 base         1.49µs   1.57µs   600864.        0B      0</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="snippets">Snippets<a class="anchor" aria-label="anchor" href="#snippets"></a>
