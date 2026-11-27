@@ -75,14 +75,13 @@ cars %.% {
 
 Additional features include :
 
-  - Side effects, using `~~`, similar to ``magrittr::`%T>%``
-  - Temporary assignments and assignments to the calling environment
-  - Shorthands for most common data manipulation operations, namely
-    `subset()`, `transform()` and grouped transformations.
-  - Conditional steps using `if`
-  - Possibility to use *{data.table}* syntax for one step
-  - Additional pipes to debug, assign in place, print or clock each
-    step…
+- Side effects, using `~~`, similar to `` magrittr::`%T>% ``
+- Temporary assignments and assignments to the calling environment
+- Shorthands for most common data manipulation operations, namely
+  `subset()`, `transform()` and grouped transformations.
+- Conditional steps using `if`
+- Possibility to use *{data.table}* syntax for one step
+- Additional pipes to debug, assign in place, print or clock each step…
 
 ## Side effects and assignments
 
@@ -227,13 +226,13 @@ cars %L.% {
 #> cars %L.% {
 #>   head(2)
 #>    user  system elapsed 
-#>       0       0       0
+#>   0.000   0.000   0.001
 #>   ~~Sys.sleep(1)
 #>    user  system elapsed 
-#>    0.00    0.00    1.02
+#>   0.000   0.000   1.002
 #>   transform(time = dist/speed)
 #>    user  system elapsed 
-#>       0       0       0
+#>   0.001   0.000   0.001
 #> }
 #>   speed dist time
 #> 1     4    2  0.5
@@ -410,8 +409,12 @@ comment a line.
 
 We provide an addin to ease the conversion.
 
-![Alt
-Text](https://user-images.githubusercontent.com/18351714/84393270-add85b80-abfb-11ea-8a7d-3ec4c8c59d55.gif)
+<figure>
+<img
+src="https://user-images.githubusercontent.com/18351714/84393270-add85b80-abfb-11ea-8a7d-3ec4c8c59d55.gif"
+alt="Alt Text" />
+<figcaption aria-hidden="true">Alt Text</figcaption>
+</figure>
 
 ## Running partial selection
 
@@ -457,13 +460,13 @@ bench::mark(iterations = 10000,
     . <- identity(.)
    }
 )
-#> # A tibble: 4 x 6
+#> # A tibble: 4 × 6
 #>   expression      min   median `itr/sec` mem_alloc `gc/sec`
 #>   <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-#> 1 %>%           4.5us    5.1us   161773.        0B     16.2
-#> 2 %.%         113.2us  124.3us     6258.      280B     22.6
-#> 3 %..%         24.4us   27.2us    24060.        0B     14.4
-#> 4 base          2.2us    2.4us   349727.        0B      0
+#> 1 %>%          3.22µs   3.54µs   273500.        0B     27.4
+#> 2 %.%         89.74µs  96.04µs    10126.      280B     32.5
+#> 3 %..%        16.42µs  18.19µs    53575.        0B     26.8
+#> 4 base          1.5µs   1.59µs   588332.        0B      0
 ```
 
 ## Snippets
