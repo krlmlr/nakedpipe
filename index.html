@@ -242,13 +242,13 @@
 <span><span class="co">#&gt; cars %L.% {</span></span>
 <span><span class="co">#&gt;   head(2)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;       0       0       0</span></span>
+<span><span class="co">#&gt;   0.000   0.000   0.001</span></span>
 <span><span class="co">#&gt;   ~~Sys.sleep(1)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;    0.00    0.00    1.02</span></span>
+<span><span class="co">#&gt;   0.000   0.000   1.002</span></span>
 <span><span class="co">#&gt;   transform(time = dist/speed)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;       0       0       0</span></span>
+<span><span class="co">#&gt;   0.001   0.000   0.001</span></span>
 <span><span class="co">#&gt; }</span></span>
 <span><span class="co">#&gt;   speed dist time</span></span>
 <span><span class="co">#&gt; 1     4    2  0.5</span></span>
@@ -383,9 +383,9 @@
 <h2 id="conversion-to-magrittr-syntax-and-back">Conversion to magrittr syntax and back<a class="anchor" aria-label="anchor" href="#conversion-to-magrittr-syntax-and-back"></a>
 </h2>
 <p>We provide an addin to ease the conversion.</p>
-<div class="float">
-<img src="https://user-images.githubusercontent.com/18351714/84393270-add85b80-abfb-11ea-8a7d-3ec4c8c59d55.gif" alt="Alt Text"><div class="figcaption">Alt Text</div>
-</div>
+<figure><img src="https://user-images.githubusercontent.com/18351714/84393270-add85b80-abfb-11ea-8a7d-3ec4c8c59d55.gif" alt="Alt Text"><figcaption aria-hidden="true">
+Alt Text
+</figcaption></figure>
 </div>
 <div class="section level2">
 <h2 id="running-partial-selection">Running partial selection<a class="anchor" aria-label="anchor" href="#running-partial-selection"></a>
@@ -398,7 +398,7 @@
 <p>We’re a bit faster than <em>{magrittr} 1.5</em>, if you want to be even faster use <code>%..%</code> with explicit dots. Note that <em>magrittr</em>’s upcoming version is much faster than both, though keep in mind these are micro seconds and that the fastest solution is always not to use pipes at all. See below the benchmark using <code>{magrittr} 2.0</code>.</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://magrittr.tidyverse.org" class="external-link">magrittr</a></span><span class="op">)</span></span>
-<span><span class="fu">bench</span><span class="fu">::</span><span class="fu">mark</span><span class="op">(</span>iterations <span class="op">=</span> <span class="fl">10000</span>,</span>
+<span><span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span>iterations <span class="op">=</span> <span class="fl">10000</span>,</span>
 <span>  `%&gt;%` <span class="op">=</span> <span class="va">cars</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
 <span>    <span class="va">identity</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/identity.html" class="external-link">identity</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
@@ -424,13 +424,13 @@
 <span>    <span class="va">.</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/identity.html" class="external-link">identity</a></span><span class="op">(</span><span class="va">.</span><span class="op">)</span></span>
 <span>   <span class="op">}</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 4 x 6</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 6</span></span>
 <span><span class="co">#&gt;   expression      min   median `itr/sec` mem_alloc `gc/sec`</span></span>
 <span><span class="co">#&gt;   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 %&gt;%           4.5us    5.1us   161773.        0B     16.2</span></span>
-<span><span class="co">#&gt; 2 %.%         113.2us  124.3us     6258.      280B     22.6</span></span>
-<span><span class="co">#&gt; 3 %..%         24.4us   27.2us    24060.        0B     14.4</span></span>
-<span><span class="co">#&gt; 4 base          2.2us    2.4us   349727.        0B      0</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 %&gt;%          3.22µs   3.54µs   273500.        0B     27.4</span></span>
+<span><span class="co">#&gt; 2 %.%         89.74µs  96.04µs    10126.      280B     32.5</span></span>
+<span><span class="co">#&gt; 3 %..%        16.42µs  18.19µs    53575.        0B     26.8</span></span>
+<span><span class="co">#&gt; 4 base          1.5µs   1.59µs   588332.        0B      0</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="snippets">Snippets<a class="anchor" aria-label="anchor" href="#snippets"></a>
