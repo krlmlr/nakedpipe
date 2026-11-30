@@ -229,10 +229,10 @@ cars %L.% {
 #>       0       0       0
 #>   ~~Sys.sleep(1)
 #>    user  system elapsed 
-#>   0.000   0.000   1.002
+#>   0.000   0.000   1.001
 #>   transform(time = dist/speed)
 #>    user  system elapsed 
-#>   0.001   0.000   0.000
+#>       0       0       0
 #> }
 #>   speed dist time
 #> 1     4    2  0.5
@@ -463,10 +463,10 @@ bench::mark(iterations = 10000,
 #> # A tibble: 4 × 6
 #>   expression      min   median `itr/sec` mem_alloc `gc/sec`
 #>   <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-#> 1 %>%          2.38µs   2.79µs   343883.        0B     34.4
-#> 2 %.%         66.44µs  73.08µs    13354.      280B     42.9
-#> 3 %..%        12.07µs  13.96µs    68644.        0B     34.3
-#> 4 base         1.03µs   1.16µs   784324.        0B      0
+#> 1 %>%          1.85µs   2.37µs   378120.        0B     37.8
+#> 2 %.%         47.23µs  55.81µs    17374.      280B     55.8
+#> 3 %..%         8.71µs  11.13µs    86156.        0B     43.1
+#> 4 base       874.05ns 917.12ns  1042822.        0B      0
 ```
 
 ## Snippets
