@@ -226,7 +226,7 @@ cars %L.% {
 #> cars %L.% {
 #>   head(2)
 #>    user  system elapsed 
-#>   0.000   0.000   0.001
+#>       0       0       0
 #>   ~~Sys.sleep(1)
 #>    user  system elapsed 
 #>   0.000   0.000   1.001
@@ -463,10 +463,10 @@ bench::mark(iterations = 10000,
 #> # A tibble: 4 × 6
 #>   expression      min   median `itr/sec` mem_alloc `gc/sec`
 #>   <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-#> 1 %>%          3.18µs    3.4µs   285568.        0B     28.6
-#> 2 %.%            84µs  89.86µs    10875.      280B     34.9
-#> 3 %..%        16.05µs  17.16µs    56956.        0B     28.5
-#> 4 base         1.47µs   1.56µs   609558.        0B      0
+#> 1 %>%          3.19µs   3.44µs   281819.        0B     28.2
+#> 2 %.%         85.96µs   91.9µs    10635.      280B     34.1
+#> 3 %..%        16.25µs  17.59µs    55380.        0B     27.7
+#> 4 base         1.48µs   1.56µs   608098.        0B      0
 ```
 
 ## Snippets
