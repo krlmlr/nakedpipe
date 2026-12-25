@@ -463,10 +463,10 @@ bench::mark(iterations = 10000,
 #> # A tibble: 4 × 6
 #>   expression      min   median `itr/sec` mem_alloc `gc/sec`
 #>   <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-#> 1 %>%          3.13µs   3.36µs   289424.        0B     28.9
-#> 2 %.%         86.48µs  91.81µs    10636.      280B     34.1
-#> 3 %..%         16.7µs  17.83µs    54587.        0B     27.3
-#> 4 base         1.46µs   1.54µs   620417.        0B      0
+#> 1 %>%          3.19µs   3.47µs   280990.        0B     28.1
+#> 2 %.%         85.38µs  92.56µs    10379.      280B     33.3
+#> 3 %..%        16.13µs  17.47µs    55820.        0B     27.9
+#> 4 base         1.47µs   1.55µs   610760.        0B      0
 ```
 
 ## Snippets
